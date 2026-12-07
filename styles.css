@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap');
+
+:root {
+  --ink: #172033; --muted: #697386; --line: #e6e9ef; --navy: #17264b;
+  --teal: #0d8f8a; --cream: #f6f7f9; --green: #dff5ee;
+}
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; }
+body { margin: 0; min-width: 320px; font-family: "DM Sans", sans-serif; color: var(--ink); background: var(--cream); font-size: 13px; }
+
+.sidebar { position: fixed; inset: 0 auto 0 0; width: 230px; z-index: 10; background: #fff; border-right: 1px solid var(--line); padding: 28px 20px 20px; display:flex; flex-direction:column; }
+.brand { display:flex; align-items:center; gap:11px; padding:0 8px 28px; }
+.brand-mark { width:38px; height:38px; flex:0 0 38px; border-radius:10px; background:var(--navy); color:white; display:grid; place-items:center; font:700 20px "Manrope", sans-serif; }
+.brand strong,.brand span { display:block; }
+.brand strong { font:700 14px "Manrope", sans-serif; color:var(--ink); }
+.brand span { font-size:11px; color:#8a93a3; margin-top:2px; text-transform:uppercase; letter-spacing:.08em; }
+.sidebar nav { display:flex; flex-direction:column; gap:5px; }
+.nav-item { width:100%; height:44px; padding:0 12px; border:0; border-radius:8px; background:transparent; color:#697386; text-decoration:none; display:flex; align-items:center; gap:11px; font:600 13px "DM Sans",sans-serif; text-align:left; cursor:pointer; }
+.nav-item:hover { background:#f6f7f9; color:var(--navy); }
+.nav-item.active { background:#eef2f7; color:var(--navy); }
+.nav-icon { font-size:16px; width:18px; text-align:center; }
+.sidebar-footer { margin-top:auto; border-top:1px solid var(--line); padding:18px 8px 4px; display:flex; align-items:center; gap:10px; }
+.status-dot { width:9px; height:9px; flex:0 0 9px; border-radius:50%; background:#2bb673; box-shadow:0 0 0 4px #e9f7ef; }
+.sidebar-footer strong,.sidebar-footer span { display:block; }
+.sidebar-footer strong { font-size:12px; }
+.sidebar-footer span:not(.status-dot) { font-size:10px; color:#929aaa; margin-top:3px; }
+
+.main { margin-left:230px; min-height:100vh; }
+.topbar { height:82px; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 34px; }
+.eyebrow,.section-label { margin:0 0 3px; text-transform:uppercase; letter-spacing:.09em; color:#969dab; font-size:10px; font-weight:700; }
+.topbar h1 { font:700 21px "Manrope",sans-serif; margin:0; color:var(--ink); }
+.icon-button { width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:white; color:var(--navy); }
+
+.content { display:grid; grid-template-columns:minmax(650px,1fr) 270px; gap:18px; padding:20px 24px 30px; }
+.content.content-solo { grid-template-columns:1fr; max-width:1100px; }
+.workspace { min-width:0; }
+.control-card,.results-card { background:white; border:1px solid var(--line); border-radius:12px !important; box-shadow:none !important; }
+.control-card { padding:20px 22px 18px; margin-bottom:18px; }
+.card-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:14px; }
+.card-heading h2,.table-heading h3 { font:700 15px "Manrope",sans-serif; margin:0; color:var(--ink); }
+.badge { font-size:11px; color:#087c78; background:#dff3ef; padding:6px 10px; border-radius:20px; font-weight:700; white-space:nowrap; }
+.form-grid { display:grid; grid-template-columns:repeat(5,minmax(100px,1fr)); gap:12px; margin-top:17px; }
+.form-grid.form-grid-3 { grid-template-columns:repeat(3,minmax(140px,1fr)) !important; }
+.form-grid label>span { display:block; font-size:11px; font-weight:700; margin-bottom:7px; color:#596275; }
+.form-grid input,.form-grid select { width:100%; height:42px; border:1px solid #dde2e9; border-radius:7px; background:white; color:var(--ink); padding:0 11px; font:500 13px "DM Sans",sans-serif; outline:none; }
+.form-grid input:focus,.form-grid select:focus { border-color:#7ca9a7; box-shadow:0 0 0 3px #edf6f5; }
+.form-grid .span-2 { grid-column:span 2; }
+.input-suffix,.input-prefix { color:#9299a6; font-size:12px; white-space:nowrap; }
+.primary-button { min-height:42px; margin-top:16px; border:0; border-radius:7px; background:var(--navy); color:white; padding:0 17px; font:700 12px "DM Sans",sans-serif; display:inline-flex; align-items:center; gap:8px; cursor:pointer; }
+.primary-button:hover { background:#223969; }
+.primary-button:disabled { opacity:.65; cursor:wait; }
+.form-actions { display:flex; align-items:center; gap:12px; margin-top:20px; padding-top:4px; }
+.form-actions .primary-button { margin-top:0; }
+.form-actions .MuiButton-root { text-transform:none; }
+.formula-card { margin-top:0; padding-bottom:22px; }
+.formula-panel { margin-top:8px; padding-top:4px; border-top:1px solid #f0f2f5; }
+.formula-panel .form-grid { grid-template-columns:repeat(2,minmax(140px,1fr)); margin-top:14px; }
+.tabs { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 14px; }
+.tab { min-height:36px; border:1px solid var(--line); background:#fff; border-radius:8px; padding:8px 12px; font:700 11px "DM Sans",sans-serif; color:#596275; cursor:pointer; line-height:1.2; }
+.tab.active { background:var(--navy); border-color:var(--navy); color:#fff; }
+.readable-box { margin:18px 0 0; padding:16px 18px; border:1px solid var(--line); border-radius:8px; background:#f8f9fb; min-height:75px; max-height:560px; overflow:auto; }
+.readable-box:empty { display:none; }
+.empty-note { margin:0; font-size:12px; line-height:1.55; color:#697386; }
+.result-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+.result-metric { padding:13px 14px; border:1px solid var(--line); border-radius:8px; background:#fff; min-width:0; }
+.result-title { font:700 14px "Manrope",sans-serif; margin:0 0 10px; color:var(--navy); }
+.result-purpose,.help-copy p,.empty-note,.prose-block p { margin:0 0 10px; font-size:12px; line-height:1.55; color:#697386; }
+.result-table { width:100%; border-collapse:collapse; font-size:11px; white-space:nowrap; }
+.result-table th { height:38px; background:#f8f9fb; color:#858d9b; text-align:left; font-size:9px; text-transform:uppercase; letter-spacing:.04em; padding:0 10px; }
+.result-table td { height:43px; border-top:1px solid var(--line); text-align:left; padding:0 10px; color:#414a5a; }
+.result-table tbody tr:nth-child(even) { background:#f8f9fb; }
+.result-table tbody tr:hover { background:#eef2f7; }
+.metrics-grid { display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--line); }
+.metric { min-height:116px; padding:18px 20px; border-right:1px solid var(--line); }
+.metric:last-child { border-right:0; }
+.metric span,.metric small { display:block; }
+.metric span { font-size:11px; color:#697386; font-weight:600; }
+.metric strong { display:block; font:700 20px "Manrope",sans-serif; margin:10px 0 4px; }
+.metric small { font-size:10px; color:#a0a6b1; }
+.table-wrap { overflow:auto; border:1px solid var(--line); border-radius:8px; }
+table { width:100%; border-collapse:collapse; font-size:10px; white-space:nowrap; }
+.toast { position:fixed; bottom:20px; right:20px; background:#172033; color:white; border-radius:8px; padding:12px 16px; font-size:12px; }
+
+.MuiTypography-root { font-family:"DM Sans",sans-serif; }
+.MuiTypography-h1,.MuiTypography-h2,.MuiTypography-h3,.MuiTypography-h4,.MuiTypography-h5,.MuiTypography-h6 { font-family:"Manrope",sans-serif; color:var(--ink); }
+.MuiPaper-root { background-image:none; }
+.MuiFormLabel-root { font-family:"DM Sans",sans-serif; font-size:13px; }
+.MuiInputBase-root { font-family:"DM Sans",sans-serif; font-size:13px; }
+.MuiOutlinedInput-root { background:#fff; border-radius:7px; }
+.MuiOutlinedInput-notchedOutline { border-color:#dde2e9 !important; }
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border-color:#7ca9a7 !important; border-width:1px !important; }
+.MuiButton-root { font-family:"DM Sans",sans-serif; text-transform:none; font-size:12px; }
+.MuiButton-contained { background:var(--navy); color:#fff; box-shadow:none; }
+.MuiButton-contained:hover { background:#223969; box-shadow:none; }
+.MuiButton-outlined { border-color:var(--line); color:#596275; }
+.MuiAlert-root { font-family:"DM Sans",sans-serif; }
+
+@media(max-width:1100px) {
+  .sidebar { width:190px; }
+  .main { margin-left:190px; }
+  .content { grid-template-columns:1fr; }
+  .form-grid.form-grid-3 { grid-template-columns:repeat(3,minmax(120px,1fr)) !important; }
+}
+@media(max-width:760px) {
+  .sidebar { position:static; width:100%; height:auto; padding:13px 16px; }
+  .brand { padding:0 3px 12px; }
+  .nav-item { min-width:max-content; height:38px; }
+  .sidebar nav { flex-direction:row; overflow-x:auto; }
+  .sidebar-footer { display:none; }
+  .main { margin-left:0; }
+  .topbar { padding:0 18px; }
+  .content { padding:14px; grid-template-columns:1fr; }
+  .form-grid,.form-grid.form-grid-3,.formula-panel .form-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .form-grid .span-2 { grid-column:span 2; }
+  .form-actions { align-items:stretch; flex-wrap:wrap; }
+  .form-actions .primary-button { margin-top:0; }
+}
+@media(max-width:480px) {
+  .form-grid,.form-grid.form-grid-3,.formula-panel .form-grid { grid-template-columns:1fr !important; }
+  .form-grid .span-2 { grid-column:auto; }
+}
+
+
+/* Reference HTML spacing adjustments for the React pages.
+   These overrides add vertical breathing room without changing JSX or API logic. */
+
+/* Match the more open spacing of the original HTML cards. */
+.control-card {
+  padding: 22px 24px 24px !important;
+  margin-bottom: 20px !important;
+}
+
+.card-heading {
+  margin-bottom: 18px !important;
+  align-items: center;
+}
+
+.card-heading h2 {
+  line-height: 1.45;
+}
+
+/* Deal / Group / Class selector spacing. */
+.form-grid.form-grid-3 {
+  column-gap: 16px !important;
+  row-gap: 22px !important;
+  margin-top: 20px !important;
+}
+
+.form-grid label > span {
+  margin-bottom: 9px !important;
+  line-height: 1.4;
+}
+
+/* MUI labels sit inside their TextField; give the fields the same
+   vertical rhythm as the original HTML label + input arrangement. */
+.formula-panel .form-grid {
+  margin-top: 20px !important;
+  row-gap: 22px !important;
+}
+
+.formula-panel .MuiFormControl-root {
+  margin-top: 2px;
+}
+
+.formula-panel .MuiInputLabel-root {
+  transform: translate(14px, 13px) scale(1);
+}
+
+.formula-panel .MuiInputLabel-root.MuiInputLabel-shrink {
+  transform: translate(14px, -9px) scale(.75);
+}
+
+/* More separation between formula tabs, fields and action buttons. */
+.tabs {
+  margin-top: 22px !important;
+  margin-bottom: 20px !important;
+  gap: 10px !important;
+}
+
+.formula-panel {
+  margin-top: 12px !important;
+  padding-top: 8px !important;
+}
+
+.form-actions {
+  margin-top: 26px !important;
+  padding-top: 8px !important;
+  gap: 14px;
+}
+
+.form-actions .primary-button {
+  min-height: 44px;
+  padding-left: 19px;
+  padding-right: 19px;
+}
+
+/* Give the output panel a clearer gap from the calculation controls. */
+.readable-box {
+  margin-top: 22px !important;
+  padding: 18px 20px !important;
+}
+
+/* Keep the original compact font scale and colours; only adjust rhythm. */
+@media (max-width: 760px) {
+  .control-card {
+    padding: 19px 17px 21px !important;
+  }
+
+  .form-grid.form-grid-3,
+  .formula-panel .form-grid {
+    row-gap: 18px !important;
+  }
+
+  .tabs {
+    margin-top: 18px !important;
+    margin-bottom: 17px !important;
+  }
+
+  .form-actions {
+    margin-top: 21px !important;
+  }
+}
